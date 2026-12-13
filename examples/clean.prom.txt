@@ -1,0 +1,11 @@
+# Baysöz Labs <baysozlabs@proton.me>
+# HELP http_request_duration_seconds Request duration histogram.
+# TYPE http_request_duration_seconds histogram
+http_request_duration_seconds_bucket{service="api",le="0.1"} 10 1767225600000 # {trace_id="4bf92f3577b34da6a3ce929d0e0e4736",span_id="00f067aa0ba902b7"} 0.05 1767225599000
+http_request_duration_seconds_bucket{service="api",le="1"} 20 1767225600000 # {trace_id="4bf92f3577b34da6a3ce929d0e0e4737",span_id="00f067aa0ba902b8"} 0.75 1767225599000
+http_request_duration_seconds_bucket{service="api",le="+Inf"} 25 1767225600000
+http_request_duration_seconds_sum{service="api"} 12.5 1767225600000
+http_request_duration_seconds_count{service="api"} 25 1767225600000
+# HELP http_requests_total Total requests.
+# TYPE http_requests_total counter
+http_requests_total{service="api"} 42 1767225600000 # {trace_id="4bf92f3577b34da6a3ce929d0e0e4736",span_id="00f067aa0ba902b7"} 41 1767225599000

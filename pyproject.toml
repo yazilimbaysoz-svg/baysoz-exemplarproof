@@ -1,0 +1,77 @@
+# baysoz-exemplarproof — Baysöz Labs <baysozlabs@proton.me>
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "baysoz-exemplarproof"
+version = "1.0.0"
+description = "Offline exemplar integrity and metric-to-trace link oracle for Prometheus and OpenTelemetry, with deterministic text, JSON and SARIF 2.1.0 gates. By Baysöz Labs."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Baysöz Labs", email = "baysozlabs@proton.me" }]
+maintainers = [{ name = "Baysöz Labs", email = "baysozlabs@proton.me" }]
+keywords = [
+  "observability",
+  "opentelemetry",
+  "prometheus",
+  "exemplars",
+  "tracing",
+  "sarif",
+  "conformance",
+  "static-analysis",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: System Administrators",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: System :: Monitoring",
+  "Topic :: System :: Systems Administration",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.13"]
+
+[project.scripts]
+baysoz-exemplarproof = "baysoz_exemplarproof.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yazilimbaysoz-svg/baysoz-exemplarproof"
+Repository = "https://github.com/yazilimbaysoz-svg/baysoz-exemplarproof"
+Issues = "https://github.com/yazilimbaysoz-svg/baysoz-exemplarproof/issues"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+baysoz_exemplarproof = ["py.typed"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "S", "B"]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106", "S108", "S311"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-q"
+testpaths = ["tests"]

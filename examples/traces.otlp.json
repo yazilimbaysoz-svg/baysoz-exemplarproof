@@ -1,0 +1,37 @@
+{
+  "_attribution": "Baysöz Labs <baysozlabs@proton.me>",
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          { "key": "service.name", "value": { "stringValue": "checkout" } }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": { "name": "baysoz.examples" },
+          "spans": [
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "00f067aa0ba902b7",
+              "name": "GET /cart",
+              "kind": 2,
+              "startTimeUnixNano": "1767225599000000000",
+              "endTimeUnixNano": "1767225600500000000",
+              "status": { "code": 1 }
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4737",
+              "spanId": "00f067aa0ba902b8",
+              "name": "GET /checkout",
+              "kind": 2,
+              "startTimeUnixNano": "1767225599000000000",
+              "endTimeUnixNano": "1767225600500000000",
+              "status": { "code": 1 }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

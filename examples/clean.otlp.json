@@ -1,0 +1,80 @@
+{
+  "_attribution": "Baysöz Labs <baysozlabs@proton.me>",
+  "resourceMetrics": [
+    {
+      "resource": {
+        "attributes": [
+          { "key": "service.name", "value": { "stringValue": "checkout" } }
+        ]
+      },
+      "scopeMetrics": [
+        {
+          "scope": { "name": "baysoz.examples" },
+          "metrics": [
+            {
+              "name": "http.server.request.duration",
+              "unit": "s",
+              "histogram": {
+                "aggregationTemporality": 2,
+                "dataPoints": [
+                  {
+                    "timeUnixNano": "1767225600000000000",
+                    "count": "5",
+                    "sum": 1.2,
+                    "bucketCounts": ["1", "4", "0"],
+                    "explicitBounds": [0.1, 1.0],
+                    "attributes": [
+                      { "key": "http.method", "value": { "stringValue": "GET" } }
+                    ],
+                    "exemplars": [
+                      {
+                        "timeUnixNano": "1767225599000000000",
+                        "asDouble": 0.05,
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7",
+                        "filteredAttributes": [
+                          { "key": "http.route", "value": { "stringValue": "/cart" } }
+                        ]
+                      },
+                      {
+                        "timeUnixNano": "1767225599000000000",
+                        "asDouble": 0.75,
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4737",
+                        "spanId": "00f067aa0ba902b8"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": "http.server.requests",
+              "unit": "1",
+              "sum": {
+                "aggregationTemporality": 2,
+                "isMonotonic": true,
+                "dataPoints": [
+                  {
+                    "timeUnixNano": "1767225600000000000",
+                    "asInt": "42",
+                    "attributes": [
+                      { "key": "http.method", "value": { "stringValue": "GET" } }
+                    ],
+                    "exemplars": [
+                      {
+                        "timeUnixNano": "1767225599000000000",
+                        "asInt": "41",
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

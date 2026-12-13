@@ -1,0 +1,19 @@
+# baysoz-exemplarproof — Baysöz Labs <baysozlabs@proton.me>
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.env
+.pytest_cache/
+.ruff_cache/
+.semgrep/
+coverage.xml
+.coverage
+htmlcov/
+.DS_Store
+*.sarif
+*.report.json

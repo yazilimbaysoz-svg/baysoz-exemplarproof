@@ -1,0 +1,31 @@
+# Baysöz Labs <baysozlabs@proton.me>
+# HELP healthy_latency_seconds A well-formed histogram with adversarial exemplars.
+# TYPE healthy_latency_seconds histogram
+healthy_latency_seconds_bucket{service="api",le="0.1"} 10 1767225600000 # {trace_id="4bf92f3577b34da6a3ce929d0e0e4736",span_id="00f067aa0ba902b7",service="shadow"} 0.75 1767225599000
+healthy_latency_seconds_bucket{service="api",le="1"} 20 1767225600000 # {trace_id="4bf92f3577b34da6a3ce929d0e0e4736",span_id="00f067aa0ba902b7"} 0.75 1767225599000
+healthy_latency_seconds_bucket{service="api",le="1"} 20 1767225600000 # {trace_id="4bf92f3577b34da6a3ce929d0e0e4737",span_id="00f067aa0ba902b8"} 0.8 1767225599000
+healthy_latency_seconds_bucket{service="api",le="+Inf"} 25 1767225600000 # {trace_id="4bf92f3577b34da6a3ce929d0e0e4739",span_id="00f067aa0ba902b9"} 1.5 1767225599000
+healthy_latency_seconds_bucket{service="api",le="+Inf"} 25 1767225600000 # {trace_id="4bf92f3577b34da6a3ce929d0e0e4736",span_id="00f067aa0ba902b1"} 1.6 1767225599000
+healthy_latency_seconds_bucket{service="api",le="+Inf"} 25 1767225600000 # {span_id="00f067aa0ba902b7"} 1.7 1767225599000
+healthy_latency_seconds_bucket{service="api",le="+Inf"} 25 1767225600000 # {trace_id="4bf92f3577b34da6a3ce929d0e0e4736"} 1.75 1767225599000
+healthy_latency_seconds_bucket{service="api",le="+Inf"} 25 1767225600000 # {trace_id="BAD",span_id="00f067aa0ba902b7"} 1.8 1767225599000
+healthy_latency_seconds_bucket{service="api",le="+Inf"} 25 1767225600000 # {trace_id="4bf92f3577b34da6a3ce929d0e0e4736",span_id="xyz"} 1.9 1767225599000
+healthy_latency_seconds_bucket{service="api",le="+Inf"} 25 1767225600000 # {trace_id="4bf92f3577b34da6a3ce929d0e0e4736",span_id="00f067aa0ba902b7"} NaN 1767225599000
+healthy_latency_seconds_bucket{service="api",le="+Inf"} 25 1767225600000 # {trace_id="4bf92f3577b34da6a3ce929d0e0e4736",span_id="00f067aa0ba902b7"} 0.25 1767225599000
+healthy_latency_seconds_bucket{service="api",le="+Inf"} 25 1767225600000 # {trace_id="4bf92f3577b34da6a3ce929d0e0e4736",span_id="00f067aa0ba902b7"} 0.25 1767225599000
+healthy_latency_seconds_bucket{service="api",le="+Inf"} 25 1767225600000 # {trace_id="4bf92f3577b34da6a3ce929d0e0e4736",span_id="00f067aa0ba902b7"} 0.5 1767224600000
+healthy_latency_seconds_bucket{service="api",le="+Inf"} 25 1767225600000 # {trace_id="4bf92f3577b34da6a3ce929d0e0e4736",span_id="00f067aa0ba902b7"} 0.55 1767218400000
+healthy_latency_seconds_bucket{service="api",le="+Inf"} 25 1767225600000 # {trace_id="4bf92f3577b34da6a3ce929d0e0e4736",span_id="00f067aa0ba902b7"} 0.6 1767229200000
+healthy_latency_seconds_bucket{service="api",le="1"} 21 1767225601000 # {trace_id="4bf92f3577b34da6a3ce929d0e0e4736",span_id="00f067aa0ba902b7"} 0.9 1767225601000
+healthy_latency_seconds_bucket{service="api",le="1"} 22 1767225602000 # {trace_id="4bf92f3577b34da6a3ce929d0e0e4736",span_id="00f067aa0ba902b7"} 0.95 1767225600000
+healthy_latency_seconds_sum{service="api"} 30 1767225600000 # {trace_id="4bf92f3577b34da6a3ce929d0e0e4736",span_id="00f067aa0ba902b7"} 0.5 1767225599000
+healthy_latency_seconds_count{service="api"} 25 1767225600000
+# HELP broken_latency_seconds A histogram with non-monotonic cumulative buckets.
+# TYPE broken_latency_seconds histogram
+broken_latency_seconds_bucket{service="api",le="0.1"} 10 1767225600000
+broken_latency_seconds_bucket{service="api",le="1"} 5 1767225600000 # {trace_id="4bf92f3577b34da6a3ce929d0e0e4736",span_id="00f067aa0ba902b7"} 0.5 1767225599000
+broken_latency_seconds_bucket{service="api",le="+Inf"} 20 1767225600000
+# HELP svc_requests_total A counter that dangerously promotes trace ids to labels.
+# TYPE svc_requests_total counter
+svc_requests_total{service="api",trace_id="4bf92f3577b34da6a3ce929d0e0e4736"} 42 1767225600000 # {trace_id="4bf92f3577b34da6a3ce929d0e0e4736",span_id="00f067aa0ba902b7"} 41 1767225599000
+this line is not valid prometheus exposition

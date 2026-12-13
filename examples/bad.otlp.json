@@ -1,0 +1,191 @@
+{
+  "_attribution": "Baysöz Labs <baysozlabs@proton.me>",
+  "resourceMetrics": [
+    {
+      "resource": {
+        "attributes": [
+          { "key": "service.name", "value": { "stringValue": "payments" } }
+        ]
+      },
+      "scopeMetrics": [
+        {
+          "scope": { "name": "baysoz.adversarial" },
+          "metrics": [
+            {
+              "name": "queue.depth",
+              "gauge": {
+                "dataPoints": [
+                  {
+                    "timeUnixNano": "1767225600000000000",
+                    "asInt": "7",
+                    "exemplars": [
+                      {
+                        "timeUnixNano": "1767225599000000000",
+                        "asInt": "7",
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": "rpc.server.duration",
+              "histogram": {
+                "aggregationTemporality": 2,
+                "dataPoints": [
+                  {
+                    "timeUnixNano": "1767225600000000000",
+                    "count": "9",
+                    "sum": 2.1,
+                    "bucketCounts": ["3", "4", "2"],
+                    "explicitBounds": [0.1, 1.0],
+                    "attributes": [
+                      { "key": "rpc.method", "value": { "stringValue": "Charge" } }
+                    ],
+                    "exemplars": [
+                      {
+                        "timeUnixNano": "1767225599000000000",
+                        "asDouble": 0.05,
+                        "traceId": "not-a-trace",
+                        "spanId": "00f067aa0ba902b7",
+                        "filteredAttributes": [
+                          { "key": "rpc.method", "value": { "stringValue": "Shadow" } }
+                        ]
+                      },
+                      {
+                        "timeUnixNano": "1767229200000000000",
+                        "asDouble": 0.75,
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "xyz"
+                      },
+                      {
+                        "timeUnixNano": "1767218400000000000",
+                        "asDouble": 0.5
+                      },
+                      {
+                        "timeUnixNano": "1767225599000000000",
+                        "asDouble": "NaN",
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7"
+                      },
+                      {
+                        "timeUnixNano": "1767225595000000000",
+                        "asDouble": 0.2,
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7"
+                      },
+                      {
+                        "timeUnixNano": "1767225595000000000",
+                        "asDouble": 0.2,
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7"
+                      },
+                      {
+                        "timeUnixNano": "1767225599000000000",
+                        "asDouble": 0.3,
+                        "traceId": "00000000000000000000000000000000",
+                        "spanId": "00f067aa0ba902b7"
+                      },
+                      {
+                        "timeUnixNano": "1767224600000000000",
+                        "asDouble": 0.4,
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7"
+                      },
+                      {
+                        "timeUnixNano": "1767225599000000000",
+                        "asDouble": 0.6,
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b8"
+                      },
+                      {
+                        "timeUnixNano": "1767225599000000000",
+                        "asDouble": 0.65,
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4738",
+                        "spanId": "00f067aa0ba902b9"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": "http.server.requests",
+              "sum": {
+                "aggregationTemporality": 2,
+                "isMonotonic": true,
+                "dataPoints": [
+                  {
+                    "timeUnixNano": "1767225600000000000",
+                    "asInt": "42",
+                    "attributes": [
+                      { "key": "trace_id", "value": { "stringValue": "4bf92f3577b34da6a3ce929d0e0e4736" } }
+                    ],
+                    "exemplars": [
+                      {
+                        "timeUnixNano": "1767225599000000000",
+                        "asInt": "41",
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": "cache.request.summary",
+              "summary": {
+                "dataPoints": [
+                  {
+                    "timeUnixNano": "1767225600000000000",
+                    "count": "3",
+                    "sum": 1.5,
+                    "quantileValues": [
+                      { "quantile": 0.5, "value": 0.4 }
+                    ],
+                    "exemplars": [
+                      {
+                        "timeUnixNano": "1767225599000000000",
+                        "asDouble": 0.4,
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": "worker.batch.size",
+              "exponentialHistogram": {
+                "aggregationTemporality": 2,
+                "dataPoints": [
+                  {
+                    "timeUnixNano": "1767225600000000000",
+                    "count": "2",
+                    "sum": 1.5,
+                    "scale": 2,
+                    "zeroCount": "0",
+                    "positive": { "offset": 0, "bucketCounts": ["1", "1"] },
+                    "negative": { "offset": 0, "bucketCounts": [] },
+                    "exemplars": [
+                      {
+                        "timeUnixNano": "1767225599000000000",
+                        "asDouble": 0.6,
+                        "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                        "spanId": "00f067aa0ba902b7"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
