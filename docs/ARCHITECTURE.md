@@ -74,7 +74,8 @@ Dataset
 ├── metrics_scanned: int
 ├── samples_scanned: int
 ├── diagnostics: list[ParseIssue]     # feeds EXM019
-├── files_scanned: int
+├── files_scanned: list[str]
+├── trace_inputs: int                # number of trace documents supplied
 └── probes: list[str]                 # non-sensitive invocation context
 
 Exemplar
@@ -123,14 +124,14 @@ of the payload.
 - Metric names may be quoted (UTF-8) and contain dots.
 - Label values are unescaped (`\\`, `\"`, `\n`).
 - A `{__name__="x",...}` selector is resolved to metric name `x`; other labels remain.
-- A sample line is split at the first unquoted `{`; the exemplar payload is the part starting
-  with `# {`.
+- A sample line is scanned at brace depth zero for a `#` followed by `{`; the text before it
+  is the sample, and the remainder is the exemplar block.
 - Histogram components (`_bucket`, `_sum`, `_count`, `_created`) are derived from the resolved
   family name and `le`.
 - Bucket ranges are `(previous_le, le]`, where the previous bound is the next smaller
   distinct `le` observed in the series. `+Inf` is the final bucket.
 - Bucket counts are cumulative in the Prometheus text format; `EXM017` checks monotonicity
-  only for this dialect.
+  only for this dialect and only for series that carry exemplars.
 - Timestamps are normalised from Prometheus integer milliseconds or OpenMetrics float seconds
   to nanoseconds by magnitude:
   `< 1e11` → seconds, `< 1e15` → milliseconds, otherwise nanoseconds.
@@ -158,10 +159,9 @@ of the payload.
 5. Emit `EXM019` for every parser diagnostic.
 6. Emit `EXM020` for out-of-order Prometheus exemplar timestamps.
 
-Findings are deduplicated by `(rule_id, path, line, column, metric, series, message)` and
-sorted by severity rank, path, line, column, rule id, and message. Fingerprints use SHA-256
-over rule id, location, metric, series, and message, and are emitted in SARIF
-`partialFingerprints`.
+Findings are deduplicated by SHA-256 fingerprint and sorted by severity rank, path, line,
+column, rule id, and message. Fingerprints cover rule id, location, metric, series, message,
+and non-sensitive identifiers, and are emitted in SARIF `partialFingerprints`.
 
 Policy evaluation compares the highest emitted severity against `fail_on`
 (`error` > `warning` > `note` > `none`).

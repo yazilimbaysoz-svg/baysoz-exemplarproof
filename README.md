@@ -127,7 +127,7 @@ baysoz-exemplarproof rules --format json
 | EXM005 | warning | future-exemplar | exemplar newer than its sample beyond the allowed skew |
 | EXM006 | warning | stale-exemplar | exemplar older than the configured age budget |
 | EXM007 | warning | duplicate-exemplar | identical trace/span/value/timestamp in one series |
-| EXM008 | warning | bucket-oversubscription | too many classic histogram exemplars for one bucket per scrape |
+| EXM008 | warning | bucket-oversubscription | too many Prometheus classic histogram exemplars for one bucket per scrape |
 | EXM009 | error | exemplar-outside-bucket | exemplar value outside `(previous_le, le]` |
 | EXM010 | warning | exemplar-label-collision | filtered exemplar attribute shadows a metric label |
 | EXM011 | error | trace-id-in-series-labels | `trace_id`/`span_id` used as regular metric labels |
@@ -236,7 +236,7 @@ CLI flags override the file: `--fail-on`, `--max-age`, `--future-skew`,
 
 - Pure Python standard library; no network, subprocess, eval, or dynamic import.
 - Findings are sorted by severity, path, line, column, rule id, and message.
-- Fingerprints are SHA-256 over rule, location, metric, series, and message.
+- Fingerprints are SHA-256 over rule, location, metric, series, message, and non-sensitive identifiers.
 - SARIF includes stable `partialFingerprints` so code scanning deduplicates across runs.
 - Inputs are read-only; nothing is executed, fetched, or persisted except the requested report.
 - Unknown config keys and invalid types are hard errors, not silent fallbacks.
